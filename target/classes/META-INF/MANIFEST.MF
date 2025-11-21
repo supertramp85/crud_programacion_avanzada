@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Built-By: ariel
+Build-Jdk: 17.0.11
+Implementation-Title: springboot-clienteapp
+Implementation-Version: 0.0.1-SNAPSHOT
+Implementation-Vendor-Id: com.clienteweb.app
+Implementation-URL: https://projects.spring.io/spring-boot/#/spring-boot
+ -starter-parent/spring-boot-clienteapp
+Created-By: Maven Integration for Eclipse
+

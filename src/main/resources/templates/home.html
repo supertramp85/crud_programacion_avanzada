@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="plantilla/template :: head"></head>
+
+<body>
+<header th:replace="plantilla/template :: header"></header>
+
+<div class="container mt-4">
+    <h2 class="mb-3">Consola de Debug</h2>
+
+    <!-- BOTÓN LIMPIAR -->
+    <a class="btn btn-danger mb-3 btn-sm" th:href="@{/debug/clear}">
+        Limpiar Consola
+    </a>
+
+    <!-- CONSOLA -->
+    <div id="consoleBox"
+         style="background:#000; color:#00ff00; padding:12px;
+         font-family:monospace; height:300px; overflow-y:auto;
+         border-radius:5px; font-size:14px;">
+
+        <div th:each="linea : ${logs}">
+            <span th:text="${linea}"></span><br/>
+        </div>
+
+    </div>
+</div>
+
+<footer th:replace="plantilla/template :: footer"></footer>
+
+<!-- AUTO SCROLL -->
+<script>
+    const box = document.getElementById("consoleBox");
+    box.scrollTop = box.scrollHeight;
+</script>
+
+</body>
+</html>

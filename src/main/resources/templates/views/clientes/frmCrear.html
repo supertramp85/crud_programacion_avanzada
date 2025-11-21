@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="plantilla/template :: head"></head>
+
+<body>
+<header th:replace="plantilla/template :: header"></header>
+
+<div class="container">
+
+    <div class="card bg-light mt-4">
+        <div class="card-header bg-dark text-white" th:text="${titulo}"></div>
+
+        <div class="card-body">
+
+            <form th:action="@{/views/clientes/save}" th:object="${cliente}" method="post">
+
+                <input type="hidden" th:field="*{id}"/>
+
+                <!-- NOMBRE -->
+                <div class="form-group row mb-3">
+                    <label class="col-md-2" for="nombre">Nombre:</label>
+                    <input type="text" class="form-control form-control-sm col-md-6"
+                           th:field="*{nombre}" id="nombre" placeholder="Nombre del cliente">
+
+                    <small class="form-text text-danger"
+                           th:if="${#fields.hasErrors('nombre')}"
+                           th:errors="*{nombre}">
+                    </small>
+                </div>
+
+                <!-- DESCRIPCIÓN -->
+                <div class="form-group row mb-3">
+                    <label class="col-md-2" for="descripcion">Descripción:</label>
+                    <textarea class="form-control form-control-sm col-md-6"
+                              th:field="*{descripcion}" id="descripcion"
+                              placeholder="Descripción del servicio"></textarea>
+
+                    <small class="form-text text-danger"
+                           th:if="${#fields.hasErrors('descripcion')}"
+                           th:errors="*{descripcion}">
+                    </small>
+                </div>
+
+                <!-- HONORARIO -->
+                <div class="form-group row mb-3">
+                    <label class="col-md-2" for="honorario">Honorario:</label>
+                    <input type="number" class="form-control form-control-sm col-md-6"
+                           th:field="*{honorario}" id="honorario" placeholder="Monto del servicio">
+
+                    <small class="form-text text-danger"
+                           th:if="${#fields.hasErrors('honorario')}"
+                           th:errors="*{honorario}">
+                    </small>
+                </div>
+
+                <!-- CIUDAD -->
+                <div class="form-group row mb-3">
+                    <label class="col-md-2" for="ciudad">Ciudad:</label>
+
+                    <select th:field="*{ciudad}" 
+                            class="form-control form-control-sm col-md-6">
+
+                        <option value="" disabled 
+                                th:if="${cliente.ciudad == null}">
+                            Seleccione una ciudad
+                        </option>
+
+                        <option th:each="c : ${ciudades}"
+                                th:value="${c.id}"
+                                th:text="${c.ciudad}">
+                        </option>
+
+                    </select>
+
+                    <small class="form-text text-danger"
+                           th:if="${#fields.hasErrors('ciudad')}"
+                           th:errors="*{ciudad}">
+                    </small>
+                </div>
+
+                <!-- BOTÓN GUARDAR -->
+                <div class="card-footer bg-dark">
+                    <input type="submit" class="btn btn-primary btn-sm" value="Guardar">
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+<footer th:replace="plantilla/template :: footer"></footer>
+
+</body>
+</html>
